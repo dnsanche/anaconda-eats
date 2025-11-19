@@ -1,9 +1,16 @@
 from pydantic import BaseModel, Field, ConfigDict
 
 class Ingredient(BaseModel):
-    """Model representing an ingredient and its quantity."""
-    ingredient: str = Field(..., example="Flour")
-    quantity: str = Field(..., example="2 cups")
+    ingredient: str = Field(
+        ...,
+        min_length=1, 
+        description = "Name of the ingredient",
+        json_schema_extra={"example": "Flour"})
+    
+    quantity: str = Field(
+        ...,
+        min_length=1,
+        description = "Quantity of the ingredient", 
+        json_schema_extra={"example": "2 cups"})
 
-    # Optional, but safe: makes Ingredient immutable
     model_config = ConfigDict(frozen=True)

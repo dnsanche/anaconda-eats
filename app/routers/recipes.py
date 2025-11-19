@@ -19,7 +19,14 @@ router = APIRouter(
 def get_recipe_service(repo=Depends(get_repository)):
     return RecipeService(repo)
 
-@router.post("", response_model= RecipeCreateResponse, status_code=201)
+@router.post(
+        "", 
+        response_model= RecipeCreateResponse, 
+        status_code=201,
+        responses={
+        400: {"description": "A recipe with this title already exists."},
+    }
+)
 def create_recipe(
     payload: RecipeCreateRequest, 
     service: RecipeService = Depends(get_recipe_service),

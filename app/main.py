@@ -10,4 +10,4 @@ app = FastAPI(
 )
 
 # Register routers
-app.include_router(recipes.router, prefix="/recipes", tags=["recipes"])
+app.include_router(recipes.router, tags=["recipes"])

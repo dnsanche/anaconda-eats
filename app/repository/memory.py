@@ -1,5 +1,5 @@
 from typing import Dict, List, Optional
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from app.models.recipe import Recipe
 from app.models.recipe_create_request import RecipeCreateRequest
@@ -23,23 +23,16 @@ class InMemoryRecipeRepository:
     def get(self, recipe_id: UUID) -> Optional[Recipe]:
         return self._recipes.get(recipe_id)
 
-    def create(self, recipe_in: RecipeCreateRequest) -> Recipe:
-        recipe = Recipe(id=uuid4(), **recipe_in.model_dump())
+    def create(self, recipe: Recipe) -> Recipe:
         self._recipes[recipe.id] = recipe
         return recipe
 
-    def update(self, recipe_id: UUID, recipe_in: RecipeUpdateRequest) -> Optional[Recipe]:
-        existing = self._recipes.get(recipe_id)
-        if not existing:
+    def update(self, recipe: Recipe) -> Optional[Recipe]:
+        # Only allow update if recipe exists
+        if recipe.id not in self._recipes:
             return None
-
-        data = existing.model_dump()
-        update_data = recipe_in.model_dump(exclude_unset=True)
-
-        data.update(update_data)
-        updated = Recipe(**data)
-        self._recipes[recipe_id] = updated
-        return updated
+        self._recipes[recipe.id] = recipe
+        return recipe
 
     def delete(self, recipe_id: UUID) -> bool:
         return self._recipes.pop(recipe_id, None) is not None

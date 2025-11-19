@@ -13,19 +13,14 @@ It is implemented using **FastAPI** with Pydantic models and an in-memory reposi
 
 ## Running locally
 
-# 1. Create virtual environment
-python3 -m venv venv
+1. `python3 -m venv venv`: Create virtual environment.
+2. `source venv/bin/activate`: Activate it.
+3. `pip install -r requirements.txt`: Install dependencies.
+4. `uvicorn app.main:app --reload`: Run the server.
+5. `http://127.0.0.1:8000/docs`: Access the API documentation.
 
-# 2. Activate it
-source venv/bin/activate
+## Testing
+This projects has unit and integrations tests.
 
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the server
-uvicorn app.main:app --reload
-
-# 5. Run tests
-pytest
-
-
+- `pytest`: Run all tests.
+- `pytest tests/unit/`: Run all the unit tests.
